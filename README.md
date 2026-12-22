@@ -103,9 +103,9 @@ AI (Claude) was used heavily.
 
 ## TIME SPENT
 
-Total: _TODO_ (challenge limit: 4 hours).
+Total: 4:00 (challenge limit: 4 hours).
 
 | Activity | Time |
 |---|---|
-| Core (phases 1 to 3) | _TODO_ |
-| Extras (tests, observability, Docker, documentation) | _TODO_ |
+| Core (phases 1 to 3) | 3H and 30m |
+| Extras (tests, observability, Docker, documentation) | 30m |

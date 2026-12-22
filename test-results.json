@@ -1,0 +1,173 @@
+{
+  "startedAt": "2026-12-22T20:17:15+00:00",
+  "finishedAt": "2026-12-22T20:18:10+00:00",
+  "summary": {
+    "total": 20,
+    "passed": 19,
+    "failed": 1,
+    "skipped": 0
+  },
+  "logsDirectory": "/tmp/booking-tests-_hz5ieib",
+  "tests": [
+    {
+      "id": "A3",
+      "name": "retriesUntilTheGuestComesBackOnline",
+      "type": "junit",
+      "status": "PASSED",
+      "durationSeconds": 1.065,
+      "detail": ""
+    },
+    {
+      "id": "A4",
+      "name": "lostAcksCauseResendsButTheGuestSeesOneMessage",
+      "type": "junit",
+      "status": "PASSED",
+      "durationSeconds": 0.754,
+      "detail": ""
+    },
+    {
+      "id": "A5",
+      "name": "resumesPendingBookingsAfterRestart",
+      "type": "junit",
+      "status": "PASSED",
+      "durationSeconds": 0.128,
+      "detail": ""
+    },
+    {
+      "id": "A6",
+      "name": "createsOnceDeliversOutOfBandAndResolvesTheCode",
+      "type": "junit",
+      "status": "PASSED",
+      "durationSeconds": 0.166,
+      "detail": ""
+    },
+    {
+      "id": "A7",
+      "name": "rejectsBlankFields",
+      "type": "junit",
+      "status": "PASSED",
+      "durationSeconds": 0.424,
+      "detail": ""
+    },
+    {
+      "id": "A8",
+      "name": "unknownCodeIsNotFound",
+      "type": "junit",
+      "status": "PASSED",
+      "durationSeconds": 0.011,
+      "detail": ""
+    },
+    {
+      "id": "A9",
+      "name": "healthIsExposed",
+      "type": "junit",
+      "status": "PASSED",
+      "durationSeconds": 0.012,
+      "detail": ""
+    },
+    {
+      "id": "A?",
+      "name": "drawsAgainWhenTheCodeIsTaken(Path",
+      "type": "junit",
+      "status": "PASSED",
+      "durationSeconds": 0.013,
+      "detail": ""
+    },
+    {
+      "id": "A?",
+      "name": "concurrentCreatesAreIdempotentUniqueAndSurviveRestart(Path",
+      "type": "junit",
+      "status": "PASSED",
+      "durationSeconds": 0.212,
+      "detail": ""
+    },
+    {
+      "id": "A0",
+      "name": "maven test run",
+      "type": "junit",
+      "status": "FAILED",
+      "durationSeconds": 20.744,
+      "detail": "exit code 0, 2 expected tests did not report\n{\"@timestamp\":\"2026-12-22T16:17:36.365892-04:00\",\"@version\":\"1\",\"message\":\"Delivery attempt 4\",\"logger_name\":\"com.pentice.booking.infrastructure.delivery.DeliveryWorker\",\"thread_name\":\"virtual-342\",\"level\":\"INFO\",\"level_value\":20000,\"reservationId\":\"R1\",\"confirmationCode\":\"abc12\",\"correlationId\":\"test\"}\n{\"@timestamp\":\"2026-12-22T16:17:36.367011-04:00\",\"@version\":\"1\",\"message\":\"Guest received the confirmation\",\"logger_name\":\"com.pentice.booking.infrastructure.delivery.SimulatedGuestChannel\",\"thread_name\":\"virtual-343\",\"level\":\"INFO\",\"level_value\":20000,\"reservationId\":\"R1\",\"confirmationCode\":\"abc12\"}\n{\"@timestamp\":\"2026-12-22T16:17:36.375875-04:00\",\"@version\":\"1\",\"message\":\"Delivery acknowledged\",\"logger_name\":\"com.pentice.booking.application.AcknowledgementService\",\"thread_name\":\"virtual-346\",\"level\":\"INFO\",\"level_value\":20000,\"reservationId\":\"R1\",\"confirmationCode\":\"abc12\"}\n[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.954 s -- in com.pentice.booking.infrastructure.delivery.DeliveryWorkerTest\n[INFO] \n[INFO] Results:\n[INFO] \n[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0\n[INFO] \n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  20.116 s\n[INFO] Finished at: 2026-12-22T16:17:36-04:00\n[INFO] ------------------------------------------------------------------------"
+    },
+    {
+      "id": "M1",
+      "name": "guest online",
+      "type": "end-to-end",
+      "status": "PASSED",
+      "durationSeconds": 0.333,
+      "detail": "attempts=1, duplicates=0"
+    },
+    {
+      "id": "M2",
+      "name": "guest offline then reconnects",
+      "type": "end-to-end",
+      "status": "PASSED",
+      "durationSeconds": 12.313,
+      "detail": "attempts=4, duplicates=0"
+    },
+    {
+      "id": "M3",
+      "name": "lost ACK and deduplication",
+      "type": "end-to-end",
+      "status": "PASSED",
+      "durationSeconds": 5.719,
+      "detail": "attempts=3, duplicates=2"
+    },
+    {
+      "id": "M4",
+      "name": "manual ACK",
+      "type": "end-to-end",
+      "status": "PASSED",
+      "durationSeconds": 0.029,
+      "detail": ""
+    },
+    {
+      "id": "M6",
+      "name": "repeated POST",
+      "type": "end-to-end",
+      "status": "PASSED",
+      "durationSeconds": 1.009,
+      "detail": ""
+    },
+    {
+      "id": "M7",
+      "name": "blank field is rejected",
+      "type": "end-to-end",
+      "status": "PASSED",
+      "durationSeconds": 0.041,
+      "detail": ""
+    },
+    {
+      "id": "M8",
+      "name": "unknown code",
+      "type": "end-to-end",
+      "status": "PASSED",
+      "durationSeconds": 0.003,
+      "detail": ""
+    },
+    {
+      "id": "M9",
+      "name": "observability",
+      "type": "end-to-end",
+      "status": "PASSED",
+      "durationSeconds": 0.036,
+      "detail": ""
+    },
+    {
+      "id": "M5",
+      "name": "recovery after restart",
+      "type": "end-to-end",
+      "status": "PASSED",
+      "durationSeconds": 4.744,
+      "detail": "attempts before restart=2, total=3"
+    },
+    {
+      "id": "M10",
+      "name": "docker image",
+      "type": "end-to-end",
+      "status": "PASSED",
+      "durationSeconds": 3.275,
+      "detail": ""
+    }
+  ]
+}

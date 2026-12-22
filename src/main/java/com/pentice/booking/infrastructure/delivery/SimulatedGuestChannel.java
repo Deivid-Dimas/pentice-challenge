@@ -2,6 +2,7 @@ package com.pentice.booking.infrastructure.delivery;
 
 import com.pentice.booking.application.AcknowledgementService;
 import com.pentice.booking.application.GuestDeliveryChannel;
+import com.pentice.booking.application.LogContext;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
@@ -65,19 +66,25 @@ public class SimulatedGuestChannel implements GuestDeliveryChannel {
     private void receive(Payload payload) {
         if (processed.add(payload.confirmationCode())) {
             inbox.add(payload);
-            log.info("Guest received {}", payload);
+            logFor(payload, "Guest received the confirmation");
         } else {
             duplicates.incrementAndGet();
-            log.info("Guest ignored duplicate {}", payload.confirmationCode());
+            logFor(payload, "Guest ignored a duplicate");
         }
         if (consume(lostAcks)) {
-            log.info("ACK for {} lost in the network", payload.confirmationCode());
+            logFor(payload, "ACK lost in the network");
             return;
         }
         acknowledgements.acknowledge(payload.confirmationCode()).exceptionally(e -> {
             log.warn("ACK failed for {}", payload.confirmationCode(), e);
             return null; // the server will resend and the device will ACK again
         });
+    }
+
+    /** Logs a device event with the booking identifiers. */
+    private static void logFor(Payload payload, String message) {
+        LogContext.with(null, payload.reservationId(), payload.confirmationCode(),
+                () -> log.info(message));
     }
 
     /** Uses up one pending fault, if there is any. */

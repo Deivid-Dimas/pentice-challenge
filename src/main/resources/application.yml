@@ -14,3 +14,12 @@ booking:
     ack-timeout: 2s
     base-delay: 1s
     max-delay: 60s
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+logging:
+  structured:
+    format:
+      console: logstash

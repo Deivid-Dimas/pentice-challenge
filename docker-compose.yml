@@ -1,0 +1,12 @@
+services:
+  booking:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      BOOKINGS_FILE: /app/data/bookings.ndjson
+    volumes:
+      - booking-data:/app/data
+    restart: unless-stopped
+volumes:
+  booking-data:

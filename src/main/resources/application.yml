@@ -1,0 +1,16 @@
+server:
+  port: ${PORT:3000}
+spring:
+  application:
+    name: booking-confirmation-delivery
+  threads:
+    virtual:
+      enabled: true
+booking:
+  repository:
+    type: file
+    path: ${BOOKINGS_FILE:data/bookings.ndjson}
+  delivery:
+    ack-timeout: 2s
+    base-delay: 1s
+    max-delay: 60s
